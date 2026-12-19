@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Korg Remote
+Comment=Componente residente di Korg Remote (icona nell'area di notifica)
+Exec=/opt/korgremote/KorgRemote --minimized
+Icon=korgremote
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

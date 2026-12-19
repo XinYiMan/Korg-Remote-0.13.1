@@ -1,0 +1,13 @@
+; Korg Remote - impostazioni locali (facoltative), nel file config.ini nella
+; stessa cartella del programma (KorgRemote.exe / /opt/korgremote/KorgRemote).
+[KorgRemote]
+; cartella dei dati: configurazioni, chiavi, certificati, audit.
+; Predefinita: C:\korgremote (Windows), ~/.config/korgremote (Linux).
+; Percorsi relativi = relativi al programma; %VARIABILI% espanse.
+;DataDir=C:\korgremote
+;DataDir=%LOCALAPPDATA%\korgremote
+; server proposti al primo avvio, oltre a quelli trovati nella rete
+;Servers=server.azienda.local:5903
+; la configurazione viene accettata solo dal server con questa CA
+; (impronta mostrata dal configuratore del server)
+;CaFingerprint=1A2B-3C4D-5E6F-7A8B-9C0D

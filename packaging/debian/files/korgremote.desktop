@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Korg Remote
+Comment=Ricevere o dare assistenza remota ai computer aziendali
+Exec=/opt/korgremote/KorgRemote
+Icon=korgremote
+Terminal=false
+Categories=Network;RemoteAccess;

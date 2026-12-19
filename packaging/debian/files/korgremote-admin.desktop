@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Korg Remote - Amministrazione
+Comment=Autorità di certificazione, computer, operatori, policy e server di Korg Remote
+Exec=/opt/korgremote/KorgRemoteAdmin
+Icon=korgremote
+Terminal=false
+Categories=Network;System;

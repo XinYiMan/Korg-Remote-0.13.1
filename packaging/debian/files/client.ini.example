@@ -1,0 +1,13 @@
+; Korg Remote - configurazione aziendale dell'operatore (/etc/korgremote/client.ini).
+[Server]
+RendezvousHost=rdv.azienda.local
+RendezvousTcpPort=5900
+RendezvousUdpPort=5901
+Transport=auto
+
+[Security]
+AllowInsecureDevelopment=0
+CaPublicKey=/etc/korgremote/ca.pub
+; certificato e chiave dell'operatore, nella cartella ~/.config/korgremote/
+Certificate=operatore.krc
+PrivateKey=operatore.key

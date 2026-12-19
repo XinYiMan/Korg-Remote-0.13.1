@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Korg Remote - Configuratore del server
+Comment=Configurazione del server, della CA aziendale e delle richieste dei computer
+Exec=/opt/korgremote/KorgRemoteServerConfig
+Icon=korgremote
+Terminal=false
+Categories=Network;System;

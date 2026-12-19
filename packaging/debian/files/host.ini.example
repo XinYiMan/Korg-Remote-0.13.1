@@ -1,0 +1,27 @@
+; Korg Remote - configurazione aziendale del computer assistito.
+; Di solito NON serve: al primo avvio Korg Remote chiede il server aziendale e
+; scrive da solo host.ini e client.ini (configurazione automatica, vedere
+; docs/PROVISIONING.md). Questo file serve per le installazioni senza
+; configurazione automatica: copiato in /etc/korgremote/host.ini, al primo
+; avvio di ogni utente viene copiato nella cartella dei dati
+; (~/.config/korgremote/host.ini; un file già esistente non viene mai
+; sovrascritto). I percorsi relativi sono relativi a quella cartella.
+[Server]
+RendezvousHost=rdv.azienda.local
+RendezvousTcpPort=5900
+RendezvousUdpPort=5901
+; Transport=auto | tcp | relay
+Transport=auto
+
+[Host]
+AllowAttended=1
+AllowUnattended=0
+
+[Security]
+AllowInsecureDevelopment=0
+CaPublicKey=/etc/korgremote/ca.pub
+; rilasciato dalla CA per la chiave ~/.config/korgremote/device.pub
+Certificate=device.krc
+
+[Log]
+AuditRetentionDays=365
