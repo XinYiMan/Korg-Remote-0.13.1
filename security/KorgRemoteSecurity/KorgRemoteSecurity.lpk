@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <Package Version="5">
+    <Name Value="KorgRemoteSecurity"/>
+    <Type Value="RunTime"/>
+    <Author Value="Korg Remote"/>
+    <CompilerOptions>
+      <Version Value="11"/>
+      <SearchPaths>
+        <OtherUnitFiles Value="src"/>
+        <UnitOutputDirectory Value="lib/$(TargetCPU)-$(TargetOS)"/>
+      </SearchPaths>
+      <Parsing>
+        <SyntaxOptions>
+          <SyntaxMode Value="ObjFPC"/>
+        </SyntaxOptions>
+      </Parsing>
+    </CompilerOptions>
+    <Description Value="Korg Remote - cryptographic primitives (CryptoLib4Pascal), certificates, revocation lists, registration proofs, protected key storage."/>
+    <License Value="MIT - Copyright (c) 2026 Sammarco Francesco (see LICENSE)"/>
+    <Version Major="0" Minor="1"/>
+    <Files Count="6">
+      <Item1><Filename Value="src/KRCrypto.pas"/><UnitName Value="KRCrypto"/></Item1>
+      <Item2><Filename Value="src/KRCertificates.pas"/><UnitName Value="KRCertificates"/></Item2>
+      <Item3><Filename Value="src/KRKeyStore.pas"/><UnitName Value="KRKeyStore"/></Item3>
+      <Item4><Filename Value="src/KRPolicy.pas"/><UnitName Value="KRPolicy"/></Item4>
+      <Item5><Filename Value="src/KRAuthority.pas"/><UnitName Value="KRAuthority"/></Item5>
+      <Item6><Filename Value="src/KRProvisioning.pas"/><UnitName Value="KRProvisioning"/></Item6>
+    </Files>
+    <RequiredPkgs Count="5">
+      <Item1>
+        <PackageName Value="KorgRemoteCommon"/>
+        <DefaultFilename Value="../../common/KorgRemoteCommon/KorgRemoteCommon.lpk" Prefer="True"/>
+      </Item1>
+      <Item2>
+        <PackageName Value="SimpleBaseLib4PascalPackage"/>
+        <DefaultFilename Value="../../thirdparty/SimpleBaseLib4Pascal/SimpleBaseLib/src/Packages/FPC/SimpleBaseLib4PascalPackage.lpk" Prefer="True"/>
+      </Item2>
+      <Item3>
+        <PackageName Value="HashLib4PascalPackage"/>
+        <DefaultFilename Value="../../thirdparty/HashLib4Pascal/HashLib/src/Packages/FPC/HashLib4PascalPackage.lpk" Prefer="True"/>
+      </Item3>
+      <Item4>
+        <PackageName Value="CryptoLib4PascalPackage"/>
+        <DefaultFilename Value="../../thirdparty/CryptoLib4Pascal/CryptoLib/src/Packages/FPC/CryptoLib4PascalPackage.lpk" Prefer="True"/>
+      </Item4>
+      <Item5>
+        <PackageName Value="FCL"/>
+      </Item5>
+    </RequiredPkgs>
+    <UsageOptions>
+      <UnitPath Value="$(PkgOutDir)"/>
+    </UsageOptions>
+    <PublishOptions>
+      <Version Value="2"/>
+    </PublishOptions>
+  </Package>
+</CONFIG>

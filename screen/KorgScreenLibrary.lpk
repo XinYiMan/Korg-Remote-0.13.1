@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <Package Version="5">
+    <Name Value="KorgScreenLibrary"/>
+    <Type Value="RunTimeOnly"/>
+    <Author Value="Korg Remote project"/>
+    <CompilerOptions>
+      <Version Value="11"/>
+      <SearchPaths>
+        <IncludeFiles Value="src"/>
+        <OtherUnitFiles Value="src/core;src/utils;src/codecs;src/platform;src/platform/linux;src/platform/windows"/>
+        <UnitOutputDirectory Value="lib/$(TargetCPU)-$(TargetOS)"/>
+      </SearchPaths>
+      <CodeGeneration>
+        <Optimizations>
+          <OptimizationLevel Value="2"/>
+        </Optimizations>
+      </CodeGeneration>
+    </CompilerOptions>
+    <Description Value="KorgScreenLibrary: multi-platform desktop capture, tile diff, transport-independent binary updates and desktop reconstruction. No LCL dependency."/>
+    <Version Major="1"/>
+    <Files>
+      <Item>
+        <Filename Value="src/KorgScreen.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="src/core/KorgScreenBuffer.pas"/>
+        <UnitName Value="KorgScreenBuffer"/>
+      </Item>
+      <Item>
+        <Filename Value="src/core/KorgScreenCapture.pas"/>
+        <UnitName Value="KorgScreenCapture"/>
+      </Item>
+      <Item>
+        <Filename Value="src/core/KorgScreenCodec.pas"/>
+        <UnitName Value="KorgScreenCodec"/>
+      </Item>
+      <Item>
+        <Filename Value="src/core/KorgScreenDecoder.pas"/>
+        <UnitName Value="KorgScreenDecoder"/>
+      </Item>
+      <Item>
+        <Filename Value="src/core/KorgScreenDiff.pas"/>
+        <UnitName Value="KorgScreenDiff"/>
+      </Item>
+      <Item>
+        <Filename Value="src/core/KorgScreenEncoder.pas"/>
+        <UnitName Value="KorgScreenEncoder"/>
+      </Item>
+      <Item>
+        <Filename Value="src/core/KorgScreenImageIO.pas"/>
+        <UnitName Value="KorgScreenImageIO"/>
+      </Item>
+      <Item>
+        <Filename Value="src/core/KorgScreenManager.pas"/>
+        <UnitName Value="KorgScreenManager"/>
+      </Item>
+      <Item>
+        <Filename Value="src/core/KorgScreenMonitor.pas"/>
+        <UnitName Value="KorgScreenMonitor"/>
+      </Item>
+      <Item>
+        <Filename Value="src/core/KorgScreenParallel.pas"/>
+        <UnitName Value="KorgScreenParallel"/>
+      </Item>
+      <Item>
+        <Filename Value="src/core/KorgScreenProcessor.pas"/>
+        <UnitName Value="KorgScreenProcessor"/>
+      </Item>
+      <Item>
+        <Filename Value="src/core/KorgScreenProtocol.pas"/>
+        <UnitName Value="KorgScreenProtocol"/>
+      </Item>
+      <Item>
+        <Filename Value="src/core/KorgScreenReceiver.pas"/>
+        <UnitName Value="KorgScreenReceiver"/>
+      </Item>
+      <Item>
+        <Filename Value="src/core/KorgScreenReconstructor.pas"/>
+        <UnitName Value="KorgScreenReconstructor"/>
+      </Item>
+      <Item>
+        <Filename Value="src/core/KorgScreenRegions.pas"/>
+        <UnitName Value="KorgScreenRegions"/>
+      </Item>
+      <Item>
+        <Filename Value="src/core/KorgScreenScale.pas"/>
+        <UnitName Value="KorgScreenScale"/>
+      </Item>
+      <Item>
+        <Filename Value="src/core/KorgScreenTiles.pas"/>
+        <UnitName Value="KorgScreenTiles"/>
+      </Item>
+      <Item>
+        <Filename Value="src/core/KorgScreenTypes.pas"/>
+        <UnitName Value="KorgScreenTypes"/>
+      </Item>
+      <Item>
+        <Filename Value="src/utils/KorgScreenCRC.pas"/>
+        <UnitName Value="KorgScreenCRC"/>
+      </Item>
+      <Item>
+        <Filename Value="src/utils/KorgScreenMemory.pas"/>
+        <UnitName Value="KorgScreenMemory"/>
+      </Item>
+      <Item>
+        <Filename Value="src/utils/KorgScreenStatistics.pas"/>
+        <UnitName Value="KorgScreenStatistics"/>
+      </Item>
+      <Item>
+        <Filename Value="src/codecs/KorgScreenCodecImage.pas"/>
+        <UnitName Value="KorgScreenCodecImage"/>
+      </Item>
+      <Item>
+        <Filename Value="src/codecs/KorgScreenCodecRaw.pas"/>
+        <UnitName Value="KorgScreenCodecRaw"/>
+      </Item>
+      <Item>
+        <Filename Value="src/codecs/KorgScreenCodecZlib.pas"/>
+        <UnitName Value="KorgScreenCodecZlib"/>
+      </Item>
+      <Item>
+        <Filename Value="src/codecs/KorgScreenCodecZstd.pas"/>
+        <UnitName Value="KorgScreenCodecZstd"/>
+      </Item>
+      <Item>
+        <Filename Value="src/platform/KorgScreenPlatform.pas"/>
+        <UnitName Value="KorgScreenPlatform"/>
+      </Item>
+      <Item>
+        <Filename Value="src/platform/linux/KorgScreenCaptureX11.pas"/>
+        <UnitName Value="KorgScreenCaptureX11"/>
+      </Item>
+      <Item>
+        <Filename Value="src/platform/linux/KorgScreenX11Api.pas"/>
+        <UnitName Value="KorgScreenX11Api"/>
+      </Item>
+      <Item>
+        <Filename Value="src/platform/windows/KorgScreenCaptureGDI.pas"/>
+        <UnitName Value="KorgScreenCaptureGDI"/>
+      </Item>
+    </Files>
+    <RequiredPkgs>
+      <Item>
+        <PackageName Value="FCL"/>
+      </Item>
+    </RequiredPkgs>
+    <UsageOptions>
+      <UnitPath Value="$(PkgOutDir)"/>
+    </UsageOptions>
+    <PublishOptions>
+      <Version Value="2"/>
+      <UseFileFilters Value="True"/>
+    </PublishOptions>
+  </Package>
+</CONFIG>

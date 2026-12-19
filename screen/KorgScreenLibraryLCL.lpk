@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <Package Version="5">
+    <Name Value="KorgScreenLibraryLCL"/>
+    <Type Value="RunTimeOnly"/>
+    <Author Value="Korg Remote project"/>
+    <CompilerOptions>
+      <Version Value="11"/>
+      <SearchPaths>
+        <OtherUnitFiles Value="src/lcl"/>
+        <UnitOutputDirectory Value="lib/lcl/$(TargetCPU)-$(TargetOS)-$(LCLWidgetType)"/>
+      </SearchPaths>
+    </CompilerOptions>
+    <Description Value="Optional LCL helpers for KorgScreenLibrary (TKSImage to/from TBitmap)."/>
+    <Version Major="1"/>
+    <Files>
+      <Item>
+        <Filename Value="src/lcl/KorgScreenLCL.pas"/>
+        <UnitName Value="KorgScreenLCL"/>
+      </Item>
+    </Files>
+    <RequiredPkgs>
+      <Item>
+        <PackageName Value="LCL"/>
+      </Item>
+      <Item>
+        <PackageName Value="KorgScreenLibrary"/>
+        <DefaultFilename Value="KorgScreenLibrary.lpk" Prefer="True"/>
+      </Item>
+    </RequiredPkgs>
+    <UsageOptions>
+      <UnitPath Value="$(PkgOutDir)"/>
+    </UsageOptions>
+    <PublishOptions>
+      <Version Value="2"/>
+    </PublishOptions>
+  </Package>
+</CONFIG>
