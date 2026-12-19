@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <ProjectOptions>
+    <Version Value="12"/>
+    <General>
+      <Flags>
+        <MainUnitHasCreateFormStatements Value="False"/>
+        <MainUnitHasTitleStatement Value="False"/>
+        <MainUnitHasScaledStatement Value="False"/>
+      </Flags>
+      <SessionStorage Value="InProjectDir"/>
+      <MainUnit Value="0"/>
+      <Title Value="KRProvisioningTest"/>
+    </General>
+    <BuildModes Count="1">
+      <Item1 Name="Default" Default="True"/>
+    </BuildModes>
+    <RunParams>
+      <FormatVersion Value="2"/>
+    </RunParams>
+    <RequiredPackages Count="2">
+      <Item1>
+        <PackageName Value="KorgRemoteSecurity"/>
+        <DefaultFilename Value="../../security/KorgRemoteSecurity/KorgRemoteSecurity.lpk" Prefer="True"/>
+      </Item1>
+      <Item2>
+        <PackageName Value="KorgNetworkLibrary"/>
+        <DefaultFilename Value="../../network/KorgNetworkLibrary/KorgNetworkLibrary.lpk" Prefer="True"/>
+      </Item2>
+    </RequiredPackages>
+    <Units Count="1">
+      <Unit0>
+        <Filename Value="KRProvisioningTest.lpr"/>
+        <IsPartOfProject Value="True"/>
+      </Unit0>
+    </Units>
+  </ProjectOptions>
+  <CompilerOptions>
+    <Version Value="11"/>
+    <Target>
+      <Filename Value="KRProvisioningTest"/>
+    </Target>
+    <SearchPaths>
+      <OtherUnitFiles Value="../../server/common;../../remote/KorgRemoteUI"/>
+      <UnitOutputDirectory Value="lib/$(TargetCPU)-$(TargetOS)"/>
+    </SearchPaths>
+  </CompilerOptions>
+</CONFIG>
