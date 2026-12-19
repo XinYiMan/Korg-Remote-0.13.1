@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <Package Version="5">
+    <Name Value="KorgInputLibraryLCL"/>
+    <Type Value="RunTimeOnly"/>
+    <Author Value="Korg Remote project"/>
+    <CompilerOptions>
+      <Version Value="11"/>
+      <SearchPaths>
+        <OtherUnitFiles Value="src/lcl"/>
+        <UnitOutputDirectory Value="lib/lcl/$(TargetCPU)-$(TargetOS)"/>
+      </SearchPaths>
+    </CompilerOptions>
+    <Description Value="LCL adapter: connects the remote desktop viewer control to TKorgInputSender."/>
+    <Version Major="1"/>
+    <Files>
+      <Item>
+        <Filename Value="src/lcl/KorgInputLCL.pas"/>
+        <UnitName Value="KorgInputLCL"/>
+      </Item>
+    </Files>
+    <RequiredPkgs>
+      <Item>
+        <PackageName Value="KorgInputLibrary"/>
+        <DefaultFilename Value="KorgInputLibrary.lpk" Prefer="True"/>
+      </Item>
+      <Item>
+        <PackageName Value="LCL"/>
+      </Item>
+    </RequiredPkgs>
+    <UsageOptions>
+      <UnitPath Value="$(PkgOutDir)"/>
+    </UsageOptions>
+    <PublishOptions>
+      <Version Value="2"/>
+    </PublishOptions>
+  </Package>
+</CONFIG>

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <Package Version="5">
+    <Name Value="KorgInputLibrary"/>
+    <Type Value="RunTimeOnly"/>
+    <Author Value="Korg Remote project"/>
+    <CompilerOptions>
+      <Version Value="11"/>
+      <SearchPaths>
+        <IncludeFiles Value="src"/>
+        <OtherUnitFiles Value="src/core;src/utils;src/platform;src/platform/linux;src/platform/windows;src/platform/macos;src/platform/android;src/platform/external"/>
+        <UnitOutputDirectory Value="lib/$(TargetCPU)-$(TargetOS)"/>
+      </SearchPaths>
+      <CodeGeneration>
+        <Optimizations>
+          <OptimizationLevel Value="2"/>
+        </Optimizations>
+      </CodeGeneration>
+    </CompilerOptions>
+    <Description Value="KorgInputLibrary: OS-independent capture, serialization, validation and native reproduction of remote mouse and keyboard input (Korg Remote). No LCL dependency, transport independent."/>
+    <Version Major="1"/>
+    <Files>
+      <Item>
+        <Filename Value="src/KorgInput.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="src/core/KorgInputTypes.pas"/>
+        <UnitName Value="KorgInputTypes"/>
+      </Item>
+      <Item>
+        <Filename Value="src/core/KorgInputKeyboard.pas"/>
+        <UnitName Value="KorgInputKeyboard"/>
+      </Item>
+      <Item>
+        <Filename Value="src/core/KorgInputMouse.pas"/>
+        <UnitName Value="KorgInputMouse"/>
+      </Item>
+      <Item>
+        <Filename Value="src/core/KorgInputEvents.pas"/>
+        <UnitName Value="KorgInputEvents"/>
+      </Item>
+      <Item>
+        <Filename Value="src/core/KorgInputCoordinates.pas"/>
+        <UnitName Value="KorgInputCoordinates"/>
+      </Item>
+      <Item>
+        <Filename Value="src/core/KorgInputProtocol.pas"/>
+        <UnitName Value="KorgInputProtocol"/>
+      </Item>
+      <Item>
+        <Filename Value="src/core/KorgInputSerializer.pas"/>
+        <UnitName Value="KorgInputSerializer"/>
+      </Item>
+      <Item>
+        <Filename Value="src/core/KorgInputSecurity.pas"/>
+        <UnitName Value="KorgInputSecurity"/>
+      </Item>
+      <Item>
+        <Filename Value="src/core/KorgInputState.pas"/>
+        <UnitName Value="KorgInputState"/>
+      </Item>
+      <Item>
+        <Filename Value="src/core/KorgInputManager.pas"/>
+        <UnitName Value="KorgInputManager"/>
+      </Item>
+      <Item>
+        <Filename Value="src/core/KorgInputSender.pas"/>
+        <UnitName Value="KorgInputSender"/>
+      </Item>
+      <Item>
+        <Filename Value="src/core/KorgInputReceiver.pas"/>
+        <UnitName Value="KorgInputReceiver"/>
+      </Item>
+      <Item>
+        <Filename Value="src/utils/KorgInputUnicode.pas"/>
+        <UnitName Value="KorgInputUnicode"/>
+      </Item>
+      <Item>
+        <Filename Value="src/utils/KorgInputCRC.pas"/>
+        <UnitName Value="KorgInputCRC"/>
+      </Item>
+      <Item>
+        <Filename Value="src/utils/KorgInputStatistics.pas"/>
+        <UnitName Value="KorgInputStatistics"/>
+      </Item>
+      <Item>
+        <Filename Value="src/utils/KorgInputValidation.pas"/>
+        <UnitName Value="KorgInputValidation"/>
+      </Item>
+      <Item>
+        <Filename Value="src/platform/KorgInputPlatform.pas"/>
+        <UnitName Value="KorgInputPlatform"/>
+      </Item>
+      <Item>
+        <Filename Value="src/platform/linux/KorgInputX11Api.pas"/>
+        <UnitName Value="KorgInputX11Api"/>
+      </Item>
+      <Item>
+        <Filename Value="src/platform/linux/KorgInputX11.pas"/>
+        <UnitName Value="KorgInputX11"/>
+      </Item>
+      <Item>
+        <Filename Value="src/platform/windows/KorgInputWindows.pas"/>
+        <UnitName Value="KorgInputWindows"/>
+      </Item>
+      <Item>
+        <Filename Value="src/platform/macos/KorgInputMacOS.pas"/>
+        <UnitName Value="KorgInputMacOS"/>
+      </Item>
+      <Item>
+        <Filename Value="src/platform/android/KorgInputAndroid.pas"/>
+        <UnitName Value="KorgInputAndroid"/>
+      </Item>
+      <Item>
+        <Filename Value="src/platform/external/KorgInputExternal.pas"/>
+        <UnitName Value="KorgInputExternal"/>
+      </Item>
+    </Files>
+    <RequiredPkgs>
+      <Item>
+        <PackageName Value="FCL"/>
+      </Item>
+    </RequiredPkgs>
+    <UsageOptions>
+      <UnitPath Value="$(PkgOutDir)"/>
+    </UsageOptions>
+    <PublishOptions>
+      <Version Value="2"/>
+    </PublishOptions>
+  </Package>
+</CONFIG>

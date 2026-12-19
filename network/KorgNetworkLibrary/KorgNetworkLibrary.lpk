@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <Package Version="5">
+    <Name Value="KorgNetworkLibrary"/>
+    <Type Value="RunTime"/>
+    <Author Value="Korg Network Library contributors"/>
+    <CompilerOptions>
+      <Version Value="11"/>
+      <SearchPaths>
+        <OtherUnitFiles Value="src"/>
+        <UnitOutputDirectory Value="lib/$(TargetCPU)-$(TargetOS)"/>
+      </SearchPaths>
+      <Parsing>
+        <SyntaxOptions>
+          <SyntaxMode Value="ObjFPC"/>
+        </SyntaxOptions>
+      </Parsing>
+    </CompilerOptions>
+    <Description Value="Korg Network Library v0.2 - the network/session layer of a TeamViewer-like architecture: rendezvous discovery, UDP hole punching, TCP-direct fallback, relay fallback, and a persistent peer session exposing explicit unreliable/reliable/file-transfer delivery semantics over Indy 10."/>
+    <License Value="MIT - Copyright (c) 2026 Sammarco Francesco (see LICENSE). Provided as a networking foundation; NOT production-hardened - see the security disclaimer in docs/ARCHITECTURE.md before any Internet-facing deployment."/>
+    <Version Major="0" Minor="2"/>
+    <Files Count="7">
+      <Item1>
+        <Filename Value="src/Korg.Network.Types.pas"/>
+        <UnitName Value="Korg.Network.Types"/>
+      </Item1>
+      <Item2>
+        <Filename Value="src/Korg.Network.Protocol.pas"/>
+        <UnitName Value="Korg.Network.Protocol"/>
+      </Item2>
+      <Item3>
+        <Filename Value="src/Korg.Network.Transport.pas"/>
+        <UnitName Value="Korg.Network.Transport"/>
+      </Item3>
+      <Item4>
+        <Filename Value="src/Korg.Network.Session.pas"/>
+        <UnitName Value="Korg.Network.Session"/>
+      </Item4>
+      <Item5>
+        <Filename Value="src/Korg.Network.Client.pas"/>
+        <UnitName Value="Korg.Network.Client"/>
+      </Item5>
+      <Item6>
+        <Filename Value="src/Korg.Network.Rendezvous.pas"/>
+        <UnitName Value="Korg.Network.Rendezvous"/>
+      </Item6>
+      <Item7>
+        <Filename Value="src/Korg.Network.Relay.pas"/>
+        <UnitName Value="Korg.Network.Relay"/>
+      </Item7>
+    </Files>
+    <RequiredPkgs Count="2">
+      <Item1>
+        <PackageName Value="indylaz"/>
+        <MinVersion Major="10" Valid="True"/>
+      </Item1>
+      <Item2>
+        <PackageName Value="FCL"/>
+        <MinVersion Major="1" Valid="True"/>
+      </Item2>
+    </RequiredPkgs>
+    <UsageOptions>
+      <UnitPath Value="$(PkgOutDir)"/>
+    </UsageOptions>
+    <PublishOptions>
+      <Version Value="2"/>
+      <IgnoreBinaries Value="False"/>
+    </PublishOptions>
+  </Package>
+</CONFIG>

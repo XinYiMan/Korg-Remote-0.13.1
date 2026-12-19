@@ -1,0 +1,635 @@
+object KorgMainForm: TKorgMainForm
+  Left = 300
+  Height = 640
+  Top = 150
+  Width = 900
+  Caption = 'Korg Client - test infrastruttura'
+  ClientHeight = 640
+  ClientWidth = 900
+  Constraints.MinHeight = 480
+  Constraints.MinWidth = 760
+  Position = poDefaultPosOnly
+  OnCloseQuery = FormCloseQuery
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  object PnlTop: TPanel
+    Left = 6
+    Height = 108
+    Top = 6
+    Width = 888
+    Align = alTop
+    BorderSpacing.Around = 6
+    BevelOuter = bvNone
+    ClientHeight = 108
+    ClientWidth = 888
+    TabOrder = 0
+    object PnlServer: TPanel
+      Left = 0
+      Height = 34
+      Top = 0
+      Width = 888
+      Align = alTop
+      BevelOuter = bvNone
+      ClientHeight = 34
+      ClientWidth = 888
+      TabOrder = 0
+      object LblHost: TLabel
+        Left = 4
+        Height = 26
+        Top = 4
+        Width = 80
+        Align = alLeft
+        BorderSpacing.Around = 4
+        Caption = 'Rendezvous:'
+        Layout = tlCenter
+      end
+      object EdHost: TEdit
+        Left = 91
+        Height = 28
+        Top = 3
+        Width = 150
+        Align = alLeft
+        BorderSpacing.Around = 3
+        TabOrder = 0
+        Text = '127.0.0.1'
+      end
+      object LblTcp: TLabel
+        Left = 248
+        Height = 26
+        Top = 4
+        Width = 26
+        Align = alLeft
+        BorderSpacing.Around = 4
+        Caption = 'TCP'
+        Layout = tlCenter
+      end
+      object SpTcp: TSpinEdit
+        Left = 281
+        Height = 28
+        Top = 3
+        Width = 80
+        Align = alLeft
+        BorderSpacing.Around = 3
+        MaxValue = 65535
+        MinValue = 1
+        TabOrder = 1
+        Value = 5900
+      end
+      object LblUdp: TLabel
+        Left = 368
+        Height = 26
+        Top = 4
+        Width = 27
+        Align = alLeft
+        BorderSpacing.Around = 4
+        Caption = 'UDP'
+        Layout = tlCenter
+      end
+      object SpUdp: TSpinEdit
+        Left = 402
+        Height = 28
+        Top = 3
+        Width = 80
+        Align = alLeft
+        BorderSpacing.Around = 3
+        MaxValue = 65535
+        MinValue = 1
+        TabOrder = 2
+        Value = 5901
+      end
+      object CbNoUdp: TCheckBox
+        Left = 489
+        Height = 26
+        Hint = 'Forza il fallback: niente hole-punching UDP (TCP diretto o relay)'
+        Top = 4
+        Width = 110
+        Align = alLeft
+        BorderSpacing.Around = 4
+        Caption = 'Disabilita UDP'
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 3
+      end
+      object CbNoTcp: TCheckBox
+        Left = 606
+        Height = 26
+        Hint = 'Con anche UDP disabilitato forza il relay'
+        Top = 4
+        Width = 150
+        Align = alLeft
+        BorderSpacing.Around = 4
+        Caption = 'Disabilita TCP diretto'
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 4
+      end
+      object BtnRegister: TButton
+        Left = 763
+        Height = 28
+        Top = 3
+        Width = 110
+        Align = alLeft
+        BorderSpacing.Around = 3
+        Caption = 'Registra'
+        OnClick = BtnRegisterClick
+        TabOrder = 5
+      end
+    end
+    object PnlId: TPanel
+      Left = 0
+      Height = 40
+      Top = 34
+      Width = 888
+      Align = alTop
+      BevelOuter = bvNone
+      ClientHeight = 40
+      ClientWidth = 888
+      TabOrder = 1
+      object LblMyIdCaption: TLabel
+        Left = 4
+        Height = 32
+        Top = 4
+        Width = 62
+        Align = alLeft
+        BorderSpacing.Around = 4
+        Caption = 'Il mio ID:'
+        Layout = tlCenter
+      end
+      object LblMyId: TLabel
+        Left = 73
+        Height = 32
+        Top = 4
+        Width = 20
+        Align = alLeft
+        BorderSpacing.Around = 4
+        Caption = '—'
+        Font.Color = clNavy
+        Font.Size = 11
+        Font.Style = [fsBold]
+        Layout = tlCenter
+        ParentFont = False
+      end
+      object BtnCopyId: TButton
+        Left = 100
+        Height = 34
+        Top = 3
+        Width = 90
+        Align = alLeft
+        BorderSpacing.Around = 3
+        Caption = 'Copia ID'
+        OnClick = BtnCopyIdClick
+        TabOrder = 0
+      end
+      object LblStateCaption: TLabel
+        Left = 197
+        Height = 32
+        Top = 4
+        Width = 60
+        Align = alLeft
+        BorderSpacing.Left = 20
+        BorderSpacing.Around = 4
+        Caption = 'Stato:'
+        Layout = tlCenter
+      end
+      object LblState: TLabel
+        Left = 264
+        Height = 32
+        Top = 4
+        Width = 80
+        Align = alLeft
+        BorderSpacing.Around = 4
+        Caption = 'Disconnesso'
+        Font.Style = [fsBold]
+        Layout = tlCenter
+        ParentFont = False
+      end
+    end
+    object PnlPeer: TPanel
+      Left = 0
+      Height = 34
+      Top = 74
+      Width = 888
+      Align = alTop
+      BevelOuter = bvNone
+      ClientHeight = 34
+      ClientWidth = 888
+      TabOrder = 2
+      object LblPeer: TLabel
+        Left = 4
+        Height = 26
+        Top = 4
+        Width = 80
+        Align = alLeft
+        BorderSpacing.Around = 4
+        Caption = 'ID del peer:'
+        Layout = tlCenter
+      end
+      object EdPeer: TEdit
+        Left = 91
+        Height = 28
+        Top = 3
+        Width = 170
+        Align = alLeft
+        BorderSpacing.Around = 3
+        OnKeyPress = EdPeerKeyPress
+        TabOrder = 0
+        TextHint = 'KORG-XXXXXX'
+      end
+      object BtnConnect: TButton
+        Left = 268
+        Height = 28
+        Top = 3
+        Width = 100
+        Align = alLeft
+        BorderSpacing.Around = 3
+        Caption = 'Connetti'
+        OnClick = BtnConnectClick
+        TabOrder = 1
+      end
+      object BtnCloseSession: TButton
+        Left = 375
+        Height = 28
+        Top = 3
+        Width = 130
+        Align = alLeft
+        BorderSpacing.Around = 3
+        Caption = 'Chiudi sessione'
+        OnClick = BtnCloseSessionClick
+        TabOrder = 2
+      end
+      object LblMethodCaption: TLabel
+        Left = 512
+        Height = 26
+        Top = 4
+        Width = 60
+        Align = alLeft
+        BorderSpacing.Left = 20
+        BorderSpacing.Around = 4
+        Caption = 'Metodo:'
+        Layout = tlCenter
+      end
+      object LblMethod: TLabel
+        Left = 579
+        Height = 26
+        Top = 4
+        Width = 20
+        Align = alLeft
+        BorderSpacing.Around = 4
+        Caption = '—'
+        Font.Style = [fsBold]
+        Layout = tlCenter
+        ParentFont = False
+      end
+    end
+  end
+  object Pages: TPageControl
+    Left = 6
+    Height = 490
+    Top = 120
+    Width = 888
+    ActivePage = TabChat
+    Align = alClient
+    BorderSpacing.Around = 6
+    TabIndex = 0
+    TabOrder = 1
+    object TabChat: TTabSheet
+      Caption = 'Chat'
+      ClientHeight = 457
+      ClientWidth = 880
+      object PnlChatInput: TPanel
+        Left = 0
+        Height = 36
+        Top = 421
+        Width = 880
+        Align = alBottom
+        BevelOuter = bvNone
+        ClientHeight = 36
+        ClientWidth = 880
+        TabOrder = 1
+        object BtnSendChat: TButton
+          Left = 777
+          Height = 30
+          Top = 3
+          Width = 100
+          Align = alRight
+          BorderSpacing.Around = 3
+          Caption = 'Invia'
+          OnClick = BtnSendChatClick
+          TabOrder = 1
+        end
+        object EdChat: TEdit
+          Left = 3
+          Height = 30
+          Top = 3
+          Width = 768
+          Align = alClient
+          BorderSpacing.Around = 3
+          OnKeyPress = EdChatKeyPress
+          TabOrder = 0
+          TextHint = 'Scrivi un messaggio e premi Invio (consegna reliable)'
+        end
+      end
+      object MemoChat: TMemo
+        Left = 3
+        Height = 415
+        Top = 3
+        Width = 874
+        Align = alClient
+        BorderSpacing.Around = 3
+        ReadOnly = True
+        ScrollBars = ssAutoVertical
+        TabOrder = 0
+      end
+    end
+    object TabFiles: TTabSheet
+      Caption = 'File'
+      ClientHeight = 457
+      ClientWidth = 880
+      object PnlFilesTop: TPanel
+        Left = 0
+        Height = 36
+        Top = 0
+        Width = 880
+        Align = alTop
+        BevelOuter = bvNone
+        ClientHeight = 36
+        ClientWidth = 880
+        TabOrder = 0
+        object BtnSendFile: TButton
+          Left = 3
+          Height = 30
+          Top = 3
+          Width = 120
+          Align = alLeft
+          BorderSpacing.Around = 3
+          Caption = 'Invia file...'
+          OnClick = BtnSendFileClick
+          TabOrder = 0
+        end
+        object LblDownloads: TLabel
+          Left = 130
+          Height = 28
+          Top = 4
+          Width = 130
+          Align = alLeft
+          BorderSpacing.Left = 10
+          BorderSpacing.Around = 4
+          Caption = 'Cartella ricezione:'
+          Layout = tlCenter
+        end
+        object EdDownloads: TEdit
+          Left = 267
+          Height = 30
+          Top = 3
+          Width = 300
+          Align = alLeft
+          BorderSpacing.Around = 3
+          ReadOnly = True
+          TabOrder = 1
+        end
+        object BtnChooseDownloads: TButton
+          Left = 574
+          Height = 30
+          Top = 3
+          Width = 90
+          Align = alLeft
+          BorderSpacing.Around = 3
+          Caption = 'Cambia...'
+          OnClick = BtnChooseDownloadsClick
+          TabOrder = 2
+        end
+        object BtnOpenDownloads: TButton
+          Left = 671
+          Height = 30
+          Top = 3
+          Width = 70
+          Align = alLeft
+          BorderSpacing.Around = 3
+          Caption = 'Apri'
+          OnClick = BtnOpenDownloadsClick
+          TabOrder = 3
+        end
+      end
+      object LvFiles: TListView
+        Left = 3
+        Height = 415
+        Top = 39
+        Width = 874
+        Align = alClient
+        BorderSpacing.Around = 3
+        Columns = <
+          item
+            Caption = 'Direzione'
+            Width = 80
+          end
+          item
+            Caption = 'File'
+            Width = 260
+          end
+          item
+            Caption = 'Dimensione'
+            Width = 100
+          end
+          item
+            Caption = 'Avanzamento'
+            Width = 110
+          end
+          item
+            Caption = 'Stato'
+            Width = 260
+          end>
+        ReadOnly = True
+        RowSelect = True
+        TabOrder = 1
+        ViewStyle = vsReport
+      end
+    end
+    object TabTests: TTabSheet
+      Caption = 'Test'
+      ClientHeight = 457
+      ClientWidth = 880
+      object PnlTestsTop: TPanel
+        Left = 0
+        Height = 36
+        Top = 0
+        Width = 880
+        Align = alTop
+        BevelOuter = bvNone
+        ClientHeight = 36
+        ClientWidth = 880
+        TabOrder = 0
+        object BtnPing: TButton
+          Left = 3
+          Height = 30
+          Top = 3
+          Width = 100
+          Align = alLeft
+          BorderSpacing.Around = 3
+          Caption = 'Ping (RTT)'
+          OnClick = BtnPingClick
+          TabOrder = 0
+        end
+        object LblBurst: TLabel
+          Left = 110
+          Height = 28
+          Top = 4
+          Width = 95
+          Align = alLeft
+          BorderSpacing.Left = 10
+          BorderSpacing.Around = 4
+          Caption = 'N. pacchetti:'
+          Layout = tlCenter
+        end
+        object SpBurst: TSpinEdit
+          Left = 212
+          Height = 30
+          Top = 3
+          Width = 90
+          Align = alLeft
+          BorderSpacing.Around = 3
+          MaxValue = 100000
+          MinValue = 1
+          TabOrder = 1
+          Value = 500
+        end
+        object BtnUnrelBurst: TButton
+          Left = 309
+          Height = 30
+          Top = 3
+          Width = 140
+          Align = alLeft
+          BorderSpacing.Around = 3
+          Caption = 'Invio unreliable'
+          OnClick = BtnUnrelBurstClick
+          TabOrder = 2
+        end
+        object BtnRelBurst: TButton
+          Left = 456
+          Height = 30
+          Top = 3
+          Width = 130
+          Align = alLeft
+          BorderSpacing.Around = 3
+          Caption = 'Burst reliable'
+          OnClick = BtnRelBurstClick
+          TabOrder = 3
+        end
+        object BtnResetCounters: TButton
+          Left = 593
+          Height = 30
+          Top = 3
+          Width = 140
+          Align = alLeft
+          BorderSpacing.Around = 3
+          Caption = 'Azzera contatori'
+          OnClick = BtnResetCountersClick
+          TabOrder = 4
+        end
+      end
+      object MemoStats: TMemo
+        Left = 3
+        Height = 415
+        Top = 39
+        Width = 874
+        Align = alClient
+        BorderSpacing.Around = 3
+        Font.Name = 'Monospace'
+        ParentFont = False
+        ReadOnly = True
+        TabOrder = 1
+      end
+    end
+    object TabLog: TTabSheet
+      Caption = 'Log'
+      ClientHeight = 457
+      ClientWidth = 880
+      object PnlLogTop: TPanel
+        Left = 0
+        Height = 34
+        Top = 0
+        Width = 880
+        Align = alTop
+        BevelOuter = bvNone
+        ClientHeight = 34
+        ClientWidth = 880
+        TabOrder = 0
+        object CbVerbose: TCheckBox
+          Left = 4
+          Height = 26
+          Top = 4
+          Width = 240
+          Align = alLeft
+          BorderSpacing.Around = 4
+          Caption = 'Mostra log interno della libreria'
+          Checked = True
+          State = cbChecked
+          TabOrder = 0
+        end
+        object BtnClearLog: TButton
+          Left = 251
+          Height = 28
+          Top = 3
+          Width = 90
+          Align = alLeft
+          BorderSpacing.Around = 3
+          Caption = 'Pulisci'
+          OnClick = BtnClearLogClick
+          TabOrder = 1
+        end
+      end
+      object MemoLog: TMemo
+        Left = 3
+        Height = 417
+        Top = 37
+        Width = 874
+        Align = alClient
+        BorderSpacing.Around = 3
+        Font.Name = 'Monospace'
+        ParentFont = False
+        ReadOnly = True
+        ScrollBars = ssAutoBoth
+        TabOrder = 1
+        WordWrap = False
+      end
+    end
+  end
+  object Status: TStatusBar
+    Left = 0
+    Height = 24
+    Top = 616
+    Width = 900
+    Panels = <>
+    SimplePanel = True
+    SimpleText = 'Avvia Rendezvous e Relay server, poi premi "Registra".'
+  end
+  object TmrPump: TTimer
+    Interval = 30
+    OnTimer = TmrPumpTimer
+    Left = 760
+    Top = 520
+  end
+  object TmrUnrel: TTimer
+    Enabled = False
+    Interval = 10
+    OnTimer = TmrUnrelTimer
+    Left = 800
+    Top = 520
+  end
+  object TmrStartup: TTimer
+    Enabled = False
+    Interval = 300
+    OnTimer = TmrStartupTimer
+    Left = 840
+    Top = 520
+  end
+  object DlgOpen: TOpenDialog
+    Title = 'Scegli il file da inviare'
+    Left = 760
+    Top = 560
+  end
+  object DlgDir: TSelectDirectoryDialog
+    Title = 'Cartella in cui salvare i file ricevuti'
+    Left = 800
+    Top = 560
+  end
+end
