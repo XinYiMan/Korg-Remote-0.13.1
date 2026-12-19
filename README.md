@@ -40,7 +40,7 @@ il server si prepara con il configuratore grafico **KorgRemoteServerConfig**
 | `tests/e2e/` | prova end-to-end con i programmi reali |
 | `tests/provisioning/` | test d'integrazione della configurazione automatica |
 | `packaging/` | pacchetti Debian/Ubuntu |
-| `thirdparty/` | librerie crittografiche di Xor-el (MIT) |
+| `thirdparty/` | librerie crittografiche di Xor-el (MIT) devi decomprimere la cartella |
 | `branding/` | logo del progetto, icone (`.ico`, PNG 16…512 px) e lo script che le genera |
 
 Compilazione: `remote/build.sh`, `server/build.sh`, `tools/KorgRemoteCA/build.sh`
