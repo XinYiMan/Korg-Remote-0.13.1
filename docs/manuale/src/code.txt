@@ -1,0 +1,53 @@
+=== deb-check sh
+sha256sum -c SHA256SUMS
+=== deb-client sh
+sudo apt install ./korgremote_*_amd64.deb
+=== deb-server sh
+sudo apt install ./korgremote-rendezvous_*_amd64.deb ./korgremote-relay_*_amd64.deb
+sudo install -m 644 ca.pub /etc/korgremote/ca.pub
+sudoedit /etc/korgremote/rendezvous.ini
+sudo systemctl restart korgremote-rendezvous korgremote-relay
+systemctl status korgremote-rendezvous korgremote-relay
+journalctl -u korgremote-rendezvous -f
+=== win-build bat
+cd /d C:\korg
+build-windows.bat
+=== win-firewall bat
+netsh advfirewall firewall add rule name="Korg TCP" dir=in action=allow protocol=TCP localport=5900,5902,5903
+netsh advfirewall firewall add rule name="Korg UDP" dir=in action=allow protocol=UDP localport=5901,5904
+=== win-run bat
+reg add "HKLM\Software\Microsoft\Windows\CurrentVersion\Run" /v korgremote /t REG_SZ /d "\"C:\Program Files\KorgRemote\KorgRemote.exe\" --minimized" /f
+=== win-services bat
+KorgRemoteRendezvous.exe --config=C:\korgremote\server\rendezvous.ini
+KorgRemoteRelay.exe --config=C:\korgremote\server\relay.ini
+=== sas bat
+KorgRemoteSAS --install
+KorgRemoteSAS --status
+KorgRemoteSAS --uninstall
+=== config-ini ini
+[KorgRemote]
+DataDir=C:\korgremote
+Servers=192.168.1.10:5903
+CaFingerprint=1A2B-3C4D-5E6F-7A8B-9C0D
+=== access-password sh
+KR_ACCESS_PASSWORD='...' korgremote --set-access-password
+=== srvcfg-init sh
+KR_CA_PASSWORD='...' korgremote-server-config --dir=/srv/korg --init --server-name="IT" --public-host=192.168.1.10 --devices=auto --operators=manual --autostart=1 --store-password
+korgremote-server-config --dir=/srv/korg --list
+KR_CA_PASSWORD='...' korgremote-server-config --dir=/srv/korg --approve-all
+=== ca-cli sh
+korgremote-ca init ~/korgremote-ca
+korgremote-ca device ~/korgremote-ca device.pub "PC 3" 365
+korgremote-ca keygen operatore.key operatore.pub
+korgremote-ca operator ~/korgremote-ca operatore.pub mario.rossi "Mario Rossi" operator 365
+korgremote-ca list ~/korgremote-ca
+korgremote-ca show device.krc
+korgremote-ca revoke ~/korgremote-ca 7
+korgremote-ca crl ~/korgremote-ca 30
+korgremote-ca policy ~/korgremote-ca rules.txt
+=== rules text
+*;role:operator;view,mouse,keyboard,file;attended
+KR-123-456-789;mario.rossi;view,mouse,keyboard;attended,unattended
+=== connect sh
+korgremote --connect=KR-123-456-789
+korgremote --connect=KR-123-456-789 --unattended --viewonly
