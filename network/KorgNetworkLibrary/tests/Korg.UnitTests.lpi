@@ -26,6 +26,7 @@
     <RequiredPackages Count="1">
       <Item1>
         <PackageName Value="KorgNetworkLibrary"/>
+        <DefaultFilename Value="../KorgNetworkLibrary.lpk" Prefer="True"/>
       </Item1>
     </RequiredPackages>
     <Units Count="1">
